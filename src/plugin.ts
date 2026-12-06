@@ -13,7 +13,7 @@
  *   stock_quotes — multiple symbols (batch, parallel)
  */
 
-import { definePlugin } from "carapace-plugin-sdk";
+import { definePlugin, secretInputSchema } from "carapace-plugin-sdk";
 import { Type } from "@sinclair/typebox";
 import { getStockQuote, getStockQuotes } from "./handlers.js";
 
@@ -23,12 +23,13 @@ export const createEntry = definePlugin({
   name: "Stock Quotes",
   description: "Fetch current stock, ETF, and mutual fund quotes from Yahoo Finance or Finnhub.",
 
+  configContracts: { secretInputs: { paths: [{ path: "finnhubApiKey" }] } },
   configSchema: Type.Object({
     finnhubApiKey: Type.Optional(
-      Type.String({
+      secretInputSchema(Type.String({
         description:
           "Finnhub API key. When set, Finnhub is used as the primary data source (higher rate limits). Free key at finnhub.io.",
-      }),
+      })),
     ),
   }),
 

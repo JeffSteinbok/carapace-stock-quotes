@@ -27,14 +27,14 @@
     "quotes"
   ],
   "dependencies": {
-    "carapace-plugin-sdk": "^3.0.1"
+    "carapace-plugin-sdk": "^3.4.0",
+    "@sinclair/typebox": "^0.34.48"
   },
   "devDependencies": {
     "@types/node": "^22",
     "tsup": "^8.3.0",
     "typescript": "^5.7",
-    "vitest": "^4.1.8",
-    "@sinclair/typebox": "^0.34.48"
+    "vitest": "^4.1.8"
   },
   "peerDependencies": {
     "openclaw": "^2026.4.23"
