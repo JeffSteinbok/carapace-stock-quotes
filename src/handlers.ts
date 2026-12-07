@@ -34,7 +34,7 @@ export async function getStockQuote(
 
   if (config.finnhubApiKey) {
     const result = await fetchFinnhubQuote(symbol, config.finnhubApiKey);
-    // Only fall through to Yahoo if Finnhub returned a data error, not an auth error.
+    // Keep Yahoo available if Finnhub cannot return a quote.
     if (!("error" in result)) return result;
   }
   return fetchYahooQuote(symbol);
