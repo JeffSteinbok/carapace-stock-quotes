@@ -20,7 +20,7 @@ export interface StockQuote {
   change: number | null;
   change_percent: number | null;
   currency: string;
-  market_state: string;
+  market_state?: string;
   timezone: string;
   timestamp: string | null;
   source: string;
